@@ -1,0 +1,30 @@
+<mxfile host="app.diagrams.net">
+  <diagram id="reports-cdn" name="Отчёты S3 и CDN">
+    <mxGraphModel dx="1100" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="826" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="user" value="Пользователь" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;fillColor=#6b6b80;strokeColor=#3d3d52;fontColor=#000000;fontSize=11;" vertex="1" parent="1"><mxGeometry x="40" y="250" width="40" height="80" as="geometry"/></mxCell>
+        <mxCell id="fe" value="Фронтенд&#10;Get report" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1e88e5;strokeColor=#0d47a1;fontColor=#ffffff;fontSize=11;align=center;verticalAlign=top;spacingTop=6;" vertex="1" parent="1"><mxGeometry x="140" y="250" width="140" height="70" as="geometry"/></mxCell>
+        <mxCell id="bff" value="bionicpro-auth&#10;BFF" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1565c0;strokeColor=#0d47a1;fontColor=#ffffff;fontSize=11;align=center;verticalAlign=top;spacingTop=6;" vertex="1" parent="1"><mxGeometry x="320" y="250" width="140" height="70" as="geometry"/></mxCell>
+        <mxCell id="api" value="reports-api&#10;/api/reports/me&#10;S3 + CDN логика" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1e88e5;strokeColor=#0d47a1;fontColor=#ffffff;fontSize=11;align=center;verticalAlign=top;spacingTop=6;" vertex="1" parent="1"><mxGeometry x="500" y="240" width="160" height="90" as="geometry"/></mxCell>
+        <mxCell id="dec" value="Отчёт есть&#10;в S3?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff3e0;strokeColor=#e65100;fontColor=#000000;fontSize=10;" vertex="1" parent="1"><mxGeometry x="520" y="420" width="120" height="90" as="geometry"/></mxCell>
+        <mxCell id="ch" value="ClickHouse [OLAP]&#10;report_mart" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;fillColor=#6a1b9a;strokeColor=#0d47a1;fontColor=#ffffff;fontSize=11;" vertex="1" parent="1"><mxGeometry x="760" y="420" width="170" height="100" as="geometry"/></mxCell>
+        <mxCell id="s3" value="MinIO (S3)&#10;reports/{user}/&#10;{processedUntil}.json" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;fillColor=#00695c;strokeColor=#0d47a1;fontColor=#ffffff;fontSize=11;" vertex="1" parent="1"><mxGeometry x="520" y="560" width="170" height="100" as="geometry"/></mxCell>
+        <mxCell id="cdn" value="CDN (Nginx)&#10;reverse proxy + кеш&#10;статических отчётов" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#37474f;strokeColor=#263238;fontColor=#ffffff;fontSize=11;align=center;verticalAlign=top;spacingTop=6;" vertex="1" parent="1"><mxGeometry x="140" y="420" width="200" height="80" as="geometry"/></mxCell>
+        <mxCell id="e1" value="клик" style="endArrow=block;html=1;strokeColor=#333333;fontSize=10;fontColor=#000000;rounded=1;" edge="1" parent="1" source="user" target="fe"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e2" value="session cookie" style="endArrow=block;html=1;strokeColor=#333333;fontSize=10;fontColor=#000000;rounded=1;" edge="1" parent="1" source="fe" target="bff"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e3" value="Bearer" style="endArrow=block;html=1;strokeColor=#0d47a1;fontSize=10;fontColor=#000000;rounded=1;" edge="1" parent="1" source="bff" target="api"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e4" value="" style="endArrow=block;html=1;strokeColor=#333333;fontSize=10;fontColor=#000000;rounded=1;" edge="1" parent="1" source="api" target="dec"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e5" value="да: вернуть CDN-ссылку" style="endArrow=block;html=1;strokeColor=#1b5e20;fontSize=10;fontColor=#000000;rounded=1;" edge="1" parent="1" source="dec" target="cdn"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e6" value="нет: сгенерировать из OLAP" style="endArrow=block;html=1;dashed=1;strokeColor=#e65100;fontSize=10;fontColor=#000000;rounded=1;" edge="1" parent="1" source="dec" target="ch"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e7" value="положить отчёт в S3" style="endArrow=block;html=1;strokeColor=#00695c;fontSize=10;fontColor=#000000;rounded=1;" edge="1" parent="1" source="ch" target="s3"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e8" value="раздача через CDN" style="endArrow=block;html=1;dashed=1;strokeColor=#263238;fontSize=10;fontColor=#000000;rounded=1;" edge="1" parent="1" source="s3" target="cdn"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e9" value="скачивание отчёта по ссылке" style="endArrow=block;html=1;strokeColor=#263238;fontSize=10;fontColor=#000000;rounded=1;" edge="1" parent="1" source="cdn" target="fe"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e10" value="cache miss -> proxy в MinIO" style="endArrow=block;html=1;dashed=1;strokeColor=#888888;fontSize=10;fontColor=#000000;rounded=1;" edge="1" parent="1" source="cdn" target="s3"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="n1" value="Снижение нагрузки: для уже сформированного отчёта OLAP не запрашивается повторно, ответ это ссылка на CDN" style="shape=note;whiteSpace=wrap;html=1;fillColor=#fff8e1;strokeColor=#f9a825;fontSize=10;align=left;spacingLeft=6;" vertex="1" parent="1"><mxGeometry x="760" y="250" width="210" height="80" as="geometry"/></mxCell>
+        <mxCell id="n2" value="Инвалидация кеша: ключ объекта содержит watermark (processedUntil). Сдвинулся ETL -> новый ключ -> новый URL -> кеш CDN обновляется без purge" style="shape=note;whiteSpace=wrap;html=1;fillColor=#fff8e1;strokeColor=#f9a825;fontSize=10;align=left;spacingLeft=6;" vertex="1" parent="1"><mxGeometry x="760" y="560" width="210" height="90" as="geometry"/></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

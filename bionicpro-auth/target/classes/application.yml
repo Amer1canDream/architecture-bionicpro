@@ -1,0 +1,48 @@
+server:
+  port: 8081
+  forward-headers-strategy: framework
+
+spring:
+  application:
+    name: bionicpro-auth
+  data:
+    redis:
+      host: ${REDIS_HOST:redis}
+      port: ${REDIS_PORT:6379}
+  datasource:
+    url: jdbc:postgresql://${APP_DB_HOST:postgres-app}:${APP_DB_PORT:5432}/${APP_DB_NAME:bionicpro}
+    username: ${APP_DB_USER:bionicpro}
+    password: ${APP_DB_PASSWORD:bionicpro}
+  jpa:
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+
+bionicpro:
+  # Public base url of this BFF as seen by the browser (used to build redirect_uri)
+  public-base-url: ${PUBLIC_BASE_URL:http://localhost:8081}
+  # Where the user is sent back to after a successful login
+  frontend-url: ${FRONTEND_URL:http://localhost:3000}
+  keycloak:
+    issuer-uri: ${KC_ISSUER_URI:http://keycloak:8080/realms/reports-realm}
+    # issuer as seen from the browser (authorize endpoint runs in the browser)
+    public-issuer-uri: ${KC_PUBLIC_ISSUER_URI:http://localhost:8080/realms/reports-realm}
+    client-id: ${KC_CLIENT_ID:bionicpro-auth}
+    client-secret: ${KC_CLIENT_SECRET:bionicpro-auth-secret}
+  session:
+    # session must outlive access token so we can refresh
+    ttl-seconds: ${SESSION_TTL_SECONDS:1800}
+    cookie-name: BIONIC_SID
+    cookie-secure: ${COOKIE_SECURE:false}
+    cookie-same-site: Lax
+  crypto:
+    # 32-byte key (base64) used to encrypt the token bundle at rest in Redis
+    aes-key-base64: ${TOKEN_AES_KEY:MDEyMzQ1Njc4OWFiY2RlZjAxMjM0NTY3ODlhYmNkZWY=}
+  downstream:
+    reports-api: ${REPORTS_API_URL:http://reports-api:8082}
+
+logging:
+  level:
+    com.bionicpro.auth: DEBUG

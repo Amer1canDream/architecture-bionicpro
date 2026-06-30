@@ -1,0 +1,25 @@
+server:
+  port: 8082
+
+spring:
+  application:
+    name: reports-api
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: ${KC_ISSUER_URI:http://keycloak:8080/realms/reports-realm}
+
+clickhouse:
+  url: ${CLICKHOUSE_URL:http://clickhouse:8123}
+  user: ${CLICKHOUSE_USER:default}
+  password: ${CLICKHOUSE_PASSWORD:}
+
+s3:
+  endpoint: ${S3_ENDPOINT:http://minio:9000}
+  bucket: ${S3_BUCKET:reports}
+  access-key: ${S3_ACCESS_KEY:minioadmin}
+  secret-key: ${S3_SECRET_KEY:minioadmin}
+
+cdn:
+  base-url: ${CDN_BASE_URL:http://localhost:8090}

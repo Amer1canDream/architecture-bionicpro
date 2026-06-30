@@ -1,0 +1,27 @@
+<mxfile host="app.diagrams.net">
+  <diagram id="reports-arch" name="Сервис отчётов">
+    <mxGraphModel dx="1100" dy="760" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="826" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="user" value="Пользователь&#10;(пилот протеза)" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;fillColor=#6b6b80;strokeColor=#3d3d52;fontColor=#000000;fontSize=11;" vertex="1" parent="1"><mxGeometry x="40" y="250" width="40" height="80" as="geometry"/></mxCell>
+        <mxCell id="fe" value="Фронтенд&#10;кнопка Get report" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1e88e5;strokeColor=#0d47a1;fontColor=#ffffff;fontSize=11;align=center;verticalAlign=top;spacingTop=6;" vertex="1" parent="1"><mxGeometry x="150" y="250" width="150" height="70" as="geometry"/></mxCell>
+        <mxCell id="bff" value="bionicpro-auth (BFF)&#10;сессия, Bearer" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1565c0;strokeColor=#0d47a1;fontColor=#ffffff;fontSize=11;align=center;verticalAlign=top;spacingTop=6;" vertex="1" parent="1"><mxGeometry x="340" y="250" width="150" height="70" as="geometry"/></mxCell>
+        <mxCell id="api" value="reports-api&#10;GET /api/reports/me&#10;только свой отчёт" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1e88e5;strokeColor=#0d47a1;fontColor=#ffffff;fontSize=11;align=center;verticalAlign=top;spacingTop=6;" vertex="1" parent="1"><mxGeometry x="530" y="250" width="160" height="80" as="geometry"/></mxCell>
+        <mxCell id="crm" value="CRM DB&#10;[Oracle]&#10;клиенты" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;fillColor=#1976d2;strokeColor=#0d47a1;fontColor=#ffffff;fontSize=11;" vertex="1" parent="1"><mxGeometry x="150" y="470" width="150" height="90" as="geometry"/></mxCell>
+        <mxCell id="tel" value="Telemetry DB&#10;[PostgreSQL]&#10;данные датчиков" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;fillColor=#1976d2;strokeColor=#0d47a1;fontColor=#ffffff;fontSize=11;" vertex="1" parent="1"><mxGeometry x="340" y="470" width="150" height="90" as="geometry"/></mxCell>
+        <mxCell id="af" value="Apache Airflow (ETL)&#10;DAG reports_etl, @daily&#10;extract -> transform -> load" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#2e7d32;strokeColor=#1b5e20;fontColor=#ffffff;fontSize=11;align=center;verticalAlign=top;spacingTop=6;" vertex="1" parent="1"><mxGeometry x="250" y="360" width="200" height="70" as="geometry"/></mxCell>
+        <mxCell id="ch" value="ClickHouse [OLAP]&#10;report_mart (витрина по юзерам)&#10;etl_watermark" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;fillColor=#6a1b9a;strokeColor=#0d47a1;fontColor=#ffffff;fontSize=11;" vertex="1" parent="1"><mxGeometry x="530" y="440" width="200" height="110" as="geometry"/></mxCell>
+        <mxCell id="e1" value="клик" style="endArrow=block;html=1;strokeColor=#333333;fontSize=10;fontColor=#000000;rounded=1;" edge="1" parent="1" source="user" target="fe"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e2" value="session cookie" style="endArrow=block;html=1;strokeColor=#333333;fontSize=10;fontColor=#000000;rounded=1;" edge="1" parent="1" source="fe" target="bff"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e3" value="Bearer access token" style="endArrow=block;html=1;strokeColor=#0d47a1;fontSize=10;fontColor=#000000;rounded=1;" edge="1" parent="1" source="bff" target="api"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e4" value="SELECT готовой витрины&#10;(только &lt;= watermark)" style="endArrow=block;html=1;strokeColor=#4a148c;fontSize=10;fontColor=#000000;rounded=1;" edge="1" parent="1" source="api" target="ch"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e5" value="extract CRM" style="endArrow=block;html=1;dashed=1;strokeColor=#1b5e20;fontSize=10;fontColor=#000000;rounded=1;" edge="1" parent="1" source="crm" target="af"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e6" value="extract телеметрии" style="endArrow=block;html=1;dashed=1;strokeColor=#1b5e20;fontSize=10;fontColor=#000000;rounded=1;" edge="1" parent="1" source="tel" target="af"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e7" value="load витрины + watermark" style="endArrow=block;html=1;strokeColor=#1b5e20;fontSize=10;fontColor=#000000;rounded=1;" edge="1" parent="1" source="af" target="ch"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="n1" value="Доступ к отчёту только в отношении себя: preferred_username из токена обязан совпасть с userId" style="shape=note;whiteSpace=wrap;html=1;fillColor=#fff8e1;strokeColor=#f9a825;fontSize=10;align=left;spacingLeft=6;" vertex="1" parent="1"><mxGeometry x="740" y="250" width="230" height="46" as="geometry"/></mxCell>
+        <mxCell id="n2" value="Отчёт берётся из OLAP без тяжёлых вычислений. Период обрезается по watermark: данные, которых ещё нет в OLAP, не отдаются" style="shape=note;whiteSpace=wrap;html=1;fillColor=#fff8e1;strokeColor=#f9a825;fontSize=10;align=left;spacingLeft=6;" vertex="1" parent="1"><mxGeometry x="740" y="470" width="230" height="46" as="geometry"/></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
