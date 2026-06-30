@@ -1,49 +1,59 @@
-# Организационные подразделения (OU)
-dn: ou=People,dc=example,dc=com
-objectClass: top
+# Directory tree for the BionicPRO representation in another country.
+# Base DN: dc=bionicpro,dc=com
+# Loaded into OpenLDAP on first boot.
+
+dn: ou=people,dc=bionicpro,dc=com
 objectClass: organizationalUnit
-ou: People
+ou: people
 
-dn: ou=Groups,dc=example,dc=com
-objectClass: top
+dn: ou=groups,dc=bionicpro,dc=com
 objectClass: organizationalUnit
-ou: Groups
+ou: groups
 
-# Пользователи
-dn: uid=john.doe,ou=People,dc=example,dc=com
+# ---- users ----
+
+dn: uid=k.ivanov,ou=people,dc=bionicpro,dc=com
+objectClass: inetOrgPerson
+objectClass: organizationalPerson
+objectClass: person
 objectClass: top
-objectClass: inetOrgPerson
-cn: John
-sn: Doe
-uid: john.doe
-mail: john@example.com
-userPassword: password
+cn: Kirill Ivanov
+sn: Ivanov
+uid: k.ivanov
+mail: k.ivanov@bionicpro.example
+userPassword: ldapUser123
 
-dn: uid=jane.smith,ou=People,dc=example,dc=com
+dn: uid=m.petrova,ou=people,dc=bionicpro,dc=com
+objectClass: inetOrgPerson
+objectClass: organizationalPerson
+objectClass: person
 objectClass: top
+cn: Maria Petrova
+sn: Petrova
+uid: m.petrova
+mail: m.petrova@bionicpro.example
+userPassword: ldapUser123
+
+dn: uid=a.admin,ou=people,dc=bionicpro,dc=com
 objectClass: inetOrgPerson
-cn: Jane
-sn: Smith
-uid: jane.smith
-mail: jane@example.com
-userPassword: password
+objectClass: organizationalPerson
+objectClass: person
+objectClass: top
+cn: Anton Admin
+sn: Admin
+uid: a.admin
+mail: a.admin@bionicpro.example
+userPassword: ldapAdmin123
 
-dn: uid=alex,ou=People,dc=example,dc=com
-objectClass: inetOrgPerson
-cn: Alex
-sn: Johnson
-uid: alex.johnson
-mail: alex@example.com
-userPassword: password
+# ---- groups, these become roles after mapping in Keycloak ----
 
-# Роли
-dn: cn=user,ou=Groups,dc=example,dc=com
-objectClass: groupOfNames
-cn: user
-member: uid=jane.smith,ou=People,dc=example,dc=com
-
-dn: cn=prothetic_user,ou=Groups,dc=example,dc=com
+dn: cn=prothetic_user,ou=groups,dc=bionicpro,dc=com
 objectClass: groupOfNames
 cn: prothetic_user
-member: uid=alex.johnson,ou=People,dc=example,dc=com
-member: uid=john.doe,ou=People,dc=example,dc=com
+member: uid=k.ivanov,ou=people,dc=bionicpro,dc=com
+member: uid=m.petrova,ou=people,dc=bionicpro,dc=com
+
+dn: cn=reports_admin,ou=groups,dc=bionicpro,dc=com
+objectClass: groupOfNames
+cn: reports_admin
+member: uid=a.admin,ou=people,dc=bionicpro,dc=com
